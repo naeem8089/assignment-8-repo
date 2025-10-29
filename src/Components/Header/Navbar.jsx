@@ -1,10 +1,10 @@
 import React from 'react';
 import { FaGithub } from "react-icons/fa";
 import logoImage from '../../assets/logo.png'
+import { Link } from 'react-router';
 const Navbar = () => {
     const links = <>
-    <li className="m-2">Home</li>
-    <li className="m-2">About</li>
+    <Link to='/'><li className="m-2">Home</li></Link>
     <li className="m-2">Installation</li>
     </>
     return (
@@ -21,17 +21,17 @@ const Navbar = () => {
            {links}
       </ul>
             </div>
-           <div className='flex '>
+          <Link to='/'> <div className='flex '>
              <img className='w-10 h-10' src={logoImage} alt="" />
-            <a className=" btn-ghost text-md text-purple-800 font-semibold py-1.5">HERO.IO</a>
-           </div>
+            <a  className=" btn-ghost text-md text-purple-800 font-semibold py-1.5">HERO.IO</a>
+           </div></Link>
         </div>
         <div className="navbar-center hidden lg:flex">
             <ul className="menu menu-horizontal px-1">
            {links}
             </ul>
         </div>
-        <div onClick={() => window.open("https://github.com/", "_blank")} className="navbar-end">
+        <div onClick={() => window.open("https://github.com/naeem8089/assignment-8-repo", "_blank")} className="navbar-end">
             <a className="btn btn-primary text-white"><span><FaGithub /></span>Contribute</a>
         </div>
 

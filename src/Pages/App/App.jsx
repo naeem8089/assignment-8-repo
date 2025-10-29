@@ -1,10 +1,14 @@
 import React from 'react';
 import { MdStarRate } from "react-icons/md";
 import { MdFileDownload } from "react-icons/md";
+import { Link } from 'react-router';
+
 const App = ({singleApp}) => {
-    const { image, appName, ratingAvg, downloads} = singleApp
+    const {id, image, appName, ratingAvg, downloads} = singleApp
+    
     return (
-      
+
+        <Link to={`appDetails/${id}`}>
            <div className="card bg-base-100 w-70 h-[360px] shadow-sm mx-auto transition-transform duration-300 hover:scale-105">
             <figure>
                 <img className='p-4 w-full rounded-3xl'
@@ -21,6 +25,8 @@ const App = ({singleApp}) => {
                 </div>
             </div>
             </div>
+        
+        </Link>
      
     );
 };
