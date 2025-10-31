@@ -5,7 +5,8 @@ import { Link } from 'react-router';
 const Navbar = () => {
     const links = <>
     <Link to='/'><li className="m-2">Home</li></Link>
-    <li className="m-2">Installation</li>
+    <Link to='instal'><li className="m-2">Installation</li></Link>
+    
     </>
     return (
         <div>

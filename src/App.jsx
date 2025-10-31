@@ -6,7 +6,7 @@ function App() {
 
   return (
     <>
-    <div><h2>fixed app.jsx </h2></div>
+   
     </>
   )
 }

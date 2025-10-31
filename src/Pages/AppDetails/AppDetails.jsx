@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useLoaderData, useParams } from 'react-router';
 import { FiDownload } from "react-icons/fi";
 import { FaStar } from "react-icons/fa6";
 import { BiLike } from "react-icons/bi";
+import { addToStored, getStoredApp } from '../../utility/Installation';
+import toast from 'react-hot-toast';
 
 const AppDetails = () => {
     const { appId } = useParams();
@@ -10,20 +12,39 @@ const AppDetails = () => {
     const data = useLoaderData();
     
     const singleApp = data.find(app => app.id === id);
+    const [installed, setInstalled] = useState(false); // installed state
 
-    if (!singleApp) {
-        return <p>App not found</p>;
-    }
+    // 🔹 Refresh-safe check
+    useEffect(() => {
+        const storedApps = getStoredApp(); 
+        if (storedApps.includes(id)) {
+            setInstalled(true);
+        } else {
+            setInstalled(false);
+        }
+    }, [id]);
 
-    const { image, appName, title, size, reviews, ratingAvg, downloads, description } = singleApp;
+    if (!singleApp) return <p>App not found</p>;
 
+    const { image, appName, title, size, reviews, ratingAvg, downloads, description, ratings } = singleApp;
+    const max = Math.max(...ratings.map((r) => r.count));
 
     const sentences = description.split('. ').filter(Boolean); 
     const partLength = Math.ceil(sentences.length / 3);
-
     const part1 = sentences.slice(0, partLength).join('. ') + (sentences[partLength - 1]?.endsWith('.') ? '' : '.');
     const part2 = sentences.slice(partLength, partLength * 2).join('. ') + (sentences[partLength * 2 - 1]?.endsWith('.') ? '' : '.');
     const part3 = sentences.slice(partLength * 2).join('. ') + (sentences[sentences.length - 1]?.endsWith('.') ? '' : '.');
+
+    // 🔹 Install handler with toast
+    const handleInstallation = appId => {
+        const success = addToStored(appId);
+        if(success){
+            setInstalled(true);
+            toast.success("✅ App installed successfully!");
+        } else {
+            toast.error("❌ Already installed!");
+        }
+    }
 
     return (
         <div className="p-6 lg:p-16 w-full">
@@ -34,7 +55,7 @@ const AppDetails = () => {
                 <div className='w-full lg:w-2/3'>
                     <h1 className='font-bold text-2xl mb-2'>{appName}: {title}</h1>
                     <p className='mb-4'>Developed by <span className='text-purple-600 font-semibold'>productive.io</span></p>
-
+                    <div className="border-b border-gray-300 my-4"></div>
                     <div className='flex space-x-6 mb-6'>
                         <div className='space-y-1 text-center'>
                             <p className='text-green-600 font-bold text-4xl'><FiDownload /></p>
@@ -53,13 +74,39 @@ const AppDetails = () => {
                         </div>
                     </div>
 
-                    <button className='btn btn-success text-white mb-6'>
-                        Install Now ({size}MB)
+                    {/* 🔹 Install button */}
+                    <button 
+                        onClick={() => handleInstallation(id)} 
+                        className='btn btn-success text-white mb-6'
+                        disabled={installed}
+                    >
+                        {installed ? "Installed" : `Install Now (${size}MB)`} 
                     </button>
                 </div>
             </div>
 
-            {/* DESCRIPTION */}
+            <div className="border-b border-gray-300 my-4"></div>
+
+            <div>
+                <div className="p-4 rounded-xl">
+                    <h3 className="font-semibold mb-4 text-lg">Ratings</h3>
+                    {ratings.map((rating) => (
+                        <div key={rating.name} className="flex items-center mb-2">
+                            <span className="w-16 text-sm text-gray-600">{rating.name}</span>
+                            <div className="flex-1 h-5 rounded-full mx-2">
+                                <div
+                                    className="bg-orange-400 h-5"
+                                    style={{ width: `${(rating.count / max) * 100}%` }}
+                                ></div>
+                            </div>
+                            <span className="text-sm">{rating.count.toLocaleString()}</span>
+                        </div>
+                    ))}
+                </div>
+            </div>
+
+            <div className="border-b border-gray-300 my-4"></div>
+
             <div className='mt-10'>
                 <h2 className='text-xl font-semibold mb-4'>DESCRIPTION</h2>
                 <p className='mb-2'>{part1}</p>

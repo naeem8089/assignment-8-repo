@@ -1,6 +1,4 @@
 import React from 'react';
-
-
 import {
     createBrowserRouter,
 //   RouterProvider,
@@ -10,6 +8,7 @@ import ErrorPage from '../Pages/ErrorPage/ErrorPage';
 import Home from '../Pages/Home/Home';
 // import AppPage from '../Pages/AppPage/AppPage';
 import AppDetails from '../Pages/AppDetails/AppDetails';
+import Instal from '../Pages/Instal/Instal';
 // import About from '../Pages/About/About';
 
 export const router = createBrowserRouter ([
@@ -24,17 +23,16 @@ export const router = createBrowserRouter ([
             path:"/",
             Component: Home
         },
-        // {
-        //   loader:()=>fetch('/appsData.json'),
-        //   path:'/about//appDetails/:appId',
-        //   Component: AppPage
-        // },
         {
+          path:'instal',
+          loader:()=>fetch('/appsData.json'),
+          Component:Instal
+        },  {
           path:'/appDetails/:appId',
           loader:()=>fetch('/appsData.json'),
           Component: AppDetails
           
-        }
+        },
 
     ]
   },

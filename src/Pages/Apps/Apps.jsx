@@ -1,6 +1,7 @@
 import React, { Suspense, useState } from "react";
 import App from "../App/App";
 import logoImage from "../../assets/logo.png";
+import errorApp from "../../assets/App-Error.png"
 
 const Apps = ({ data }) => {
   const [showAll, setShowAll] = useState(false);
@@ -61,9 +62,11 @@ const Apps = ({ data }) => {
               <App key={singleApp.id} singleApp={singleApp} />
             ))
           ) : (
-            <p className="text-center text-gray-400 col-span-full">
-              No apps found 😢
-            </p>
+            <div className="text-center lg:w-[1250px]">
+                <img className="mx-auto" src={errorApp} alt="" />
+                <h1 className="text-3xl font-bold">OPPS!! APP NOT FOUND</h1>
+                <p className="text-gray-500">The App you are requesting is not found on our system.  please try another apps</p>
+            </div>
           )}
         </div>
       </Suspense>
