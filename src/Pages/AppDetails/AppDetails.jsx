@@ -4,24 +4,21 @@ import { FiDownload } from "react-icons/fi";
 import { FaStar } from "react-icons/fa6";
 import { BiLike } from "react-icons/bi";
 import { addToStored, getStoredApp } from '../../utility/Installation';
-import toast from 'react-hot-toast';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 const AppDetails = () => {
     const { appId } = useParams();
-    const id = parseInt(appId, 10); 
+    const id = parseInt(appId, 10);
     const data = useLoaderData();
     
     const singleApp = data.find(app => app.id === id);
-    const [installed, setInstalled] = useState(false); // installed state
+    const [installed, setInstalled] = useState(false);
 
     // 🔹 Refresh-safe check
     useEffect(() => {
         const storedApps = getStoredApp(); 
-        if (storedApps.includes(id)) {
-            setInstalled(true);
-        } else {
-            setInstalled(false);
-        }
+        setInstalled(storedApps.includes(id));
     }, [id]);
 
     if (!singleApp) return <p>App not found</p>;
@@ -29,7 +26,7 @@ const AppDetails = () => {
     const { image, appName, title, size, reviews, ratingAvg, downloads, description, ratings } = singleApp;
     const max = Math.max(...ratings.map((r) => r.count));
 
-    const sentences = description.split('. ').filter(Boolean); 
+    const sentences = description.split('. ').filter(Boolean);
     const partLength = Math.ceil(sentences.length / 3);
     const part1 = sentences.slice(0, partLength).join('. ') + (sentences[partLength - 1]?.endsWith('.') ? '' : '.');
     const part2 = sentences.slice(partLength, partLength * 2).join('. ') + (sentences[partLength * 2 - 1]?.endsWith('.') ? '' : '.');
@@ -38,16 +35,38 @@ const AppDetails = () => {
     // 🔹 Install handler with toast
     const handleInstallation = appId => {
         const success = addToStored(appId);
-        if(success){
+        if (success) {
             setInstalled(true);
-            toast.success("✅ App installed successfully!");
+
+            // ✅ Success Toast
+            toast.success("✅ App installed successfully!", {
+                position: "top-center",
+                autoClose: 2000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+                theme: "colored"
+            });
         } else {
-            toast.error("❌ Already installed!");
+            // ❌ Error Toast
+            toast.error("⚠️ Already installed!", {
+                position: "top-center",
+                autoClose: 2000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+                theme: "colored"
+            });
         }
-    }
+    };
 
     return (
         <div className="p-6 lg:p-16 w-full">
+            {/* 🔹 Toast container রাখো শুধু একবার */}
+            <ToastContainer />
+
             <div className='lg:flex gap-10'>
                 <div className='w-full lg:w-1/3'>
                     <img src={image} alt={title} className='rounded-lg shadow-lg' />
@@ -56,6 +75,7 @@ const AppDetails = () => {
                     <h1 className='font-bold text-2xl mb-2'>{appName}: {title}</h1>
                     <p className='mb-4'>Developed by <span className='text-purple-600 font-semibold'>productive.io</span></p>
                     <div className="border-b border-gray-300 my-4"></div>
+
                     <div className='flex space-x-6 mb-6'>
                         <div className='space-y-1 text-center'>
                             <p className='text-green-600 font-bold text-4xl'><FiDownload /></p>
